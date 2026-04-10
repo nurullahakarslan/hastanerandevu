@@ -16,10 +16,10 @@ class Step1Screen extends StatefulWidget {
 class _Step1ScreenState extends State<Step1Screen> {
   final _formKey = GlobalKey<FormState>();
   
-  // Mask for Phone
   final _phoneFormatter = MaskTextInputFormatter(
-    mask: '0(5##) ### ## ##',
+    mask: '0(###) ### ## ##',
     filter: { "#": RegExp(r'[0-9]') },
+    type: MaskAutoCompletionType.lazy,
   );
 
   final _adCtrl = TextEditingController();
@@ -132,10 +132,14 @@ class _Step1ScreenState extends State<Step1Screen> {
               controller: _telefonCtrl,
               keyboardType: TextInputType.phone,
               inputFormatters: [_phoneFormatter],
-              decoration: const InputDecoration(labelText: 'Telefon'),
+              decoration: const InputDecoration(
+                labelText: 'Telefon',
+                hintText: '0(5XX) XXX XX XX',
+              ),
               validator: (v) {
                 if (v == null || v.isEmpty) return 'Zorunlu';
                 if (v.length < 16) return '0(5XX) XXX XX XX formatında olmalı';
+                if (!v.startsWith('0(5')) return 'Numara 0(5 ile başlamalıdır';
                 return null;
               },
             ),
