@@ -1,5 +1,11 @@
 # MediBook - Akıllı Hastane Randevu Sistemi
 
+**👨‍💻 Geliştirici Bilgileri**
+- **Ad Soyad:** Nurullah Akarslan
+- **Öğrenci Numarası:** 22080410011
+- **Bölüm:** Bilgisayar Mühendisliği
+- **Üniversite:** Bitlis Eren Üniversitesi
+
 MediBook, özel bir hastane için geliştirilmiş 6 adımlı akıllı bir randevu sistemi uygulamasıdır. Flutter framework'ü kullanılarak, Provider state management mimarisiyle modern, esnek ve dinamik bir yapıda tasarlanmıştır.
 
 ## 📌 Özellikler
